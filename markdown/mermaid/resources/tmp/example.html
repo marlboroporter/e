@@ -1,0 +1,40 @@
+<h1 id="mermaid">Mermaid</h1>
+<h2 id="interwork">Interwork</h2>
+<ul>
+<li><a
+href="https://github.com/mermaid-js/mermaid-cli.git">Mermaid-cli</a>
+<ul>
+<li>Mermaid-cli as preprocessor for markdown</li>
+</ul></li>
+<li><a href="https://github.com/raghur/mermaid-filter.git">A mermaid
+filter for pandoc on npm</a></li>
+</ul>
+<h2 id="examples">examples</h2>
+<figure>
+<img src="./example.transformed-1.svg" alt="diagram" />
+<figcaption aria-hidden="true">diagram</figcaption>
+</figure>
+<figure>
+<img src="./example.transformed-2.svg" alt="diagram" />
+<figcaption aria-hidden="true">diagram</figcaption>
+</figure>
+<figure>
+<img src="./example.transformed-3.svg" title="Animal example"
+alt="diagram" />
+<figcaption aria-hidden="true">diagram</figcaption>
+</figure>
+<figure>
+<img src="./example.transformed-4.svg" alt="diagram" />
+<figcaption aria-hidden="true">diagram</figcaption>
+</figure>
+<figure>
+<img src="./example.transformed-5.svg" alt="diagram" />
+<figcaption aria-hidden="true">diagram</figcaption>
+</figure>
+<h2 id="mermaid-cli-usage">Mermaid-cli Usage</h2>
+<ul>
+<li>transform with mmdc and then render with pandoc to pdf</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a> <span class="ex">mmdc</span> <span class="at">-i</span> README.md <span class="at">-o</span> README.transformed.md</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> <span class="ex">pandoc</span> README.transformed.md <span class="at">-o</span> README.pdf</span></code></pre></div>

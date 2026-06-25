@@ -1,0 +1,11 @@
+
+MD_FILE=$1
+# two steps using a lua filter using reveal.js  
+pandoc\
+    $MD_FILE\
+    -o ${MD_FILE}.html\
+    --lua-filter=${HOME}/.e/markdown/pandoc/filter/graphviz-filter.lua
+
+pandoc ${MD_FILE}.html -o ${MD_FILE}.pdf
+
+

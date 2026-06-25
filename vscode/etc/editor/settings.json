@@ -1,0 +1,62 @@
+{
+    "workbench.colorTheme": "Visual Studio Dark",
+    "explorer.compactFolders": false,
+    "files.watcherExclude": {
+        "**/.bloop": true,
+        "**/.metals": true,
+        "**/.ammonite": true
+    },
+    "vim.changeWordIncludesWhitespace": true,
+    "vim.useSystemClipboard": true,
+    "vim.leader": " ",
+    "vim.handleKeys": {
+        "<C-d>": true,
+        "<C-s>": false,
+        "<C-z>": false,
+        "<C-n>": false
+    },
+    "debug.openExplorerOnEnd": true,
+    "debug.terminal.clearBeforeReusing": true,
+    "debug.toolBarLocation": "docked",
+    "testing.automaticallyOpenPeekViewDuringAutoRun": true,
+    "scm.alwaysShowActions": true,
+    "extensions.closeExtensionDetailsOnViewChange": true,
+    "terminal.integrated.allowMnemonics": true,
+    "vim.vimrc.enable": true,
+    "debug.javascript.autoAttachFilter": "onlyWithFlag",
+    "vim.vimrc.path": "~/.e/vscode/etc/editor/vscodevimrc.vim",
+    "files.associations": {
+        "*.json": "jsonc",
+        "*.txt": "markdown"
+    },
+    "vim.easymotion": true,
+    "editor.tabCompletion": "on",
+    "git.autofetch": true,
+    "extensions.experimental.affinity": {
+        "ms-toolsai.jupyter": 1,
+        "ms-toolsai.jupyter-renderers": 1,
+        "ms-python.python": 1,
+        "ms-python.vscode-pylance": 1
+    },
+    "editor.wordWrap": "off",
+    "workbench.startupEditor": "none",
+    "cmake.configureOnOpen": true,
+    "git.openRepositoryInParentFolders": "never",
+    "editor.lineNumbers": "on",
+    "yaml.schemas": {
+        "file:///Users/jieli/.vscode/extensions/atlassian.atlascode-3.0.9/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
+    },
+    "window.zoomLevel": 1,
+    "mermaid-editor.preview.backgroundColor": "black",
+    "vim.easymotionMarkerBackgroundColor": "#FFFFFF",
+    "markdownConverter.ConversionType": [
+        "HTML",
+        "PDF"
+    ],
+    "workbench.preferredDarkColorTheme": "Visual Studio Dark",
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+    "vim.commandLineModeKeyBindings": [],
+    "chat.viewSessions.orientation": "stacked"
+
+}

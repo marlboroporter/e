@@ -1,0 +1,16 @@
+{
+  "name": "scala-cli",
+  "argv": [
+    "/Users/jieli/Library/Application Support/Coursier/bin/.scala-cli.aux",
+    "bsp",
+    "--json-options",
+    "/Users/jieli/.e/lang/scala/scala-cli/bin/.scala-build/ide-options-v2.json",
+    "/Users/jieli/.e/lang/scala/scala-cli/bin/hello.sc"
+  ],
+  "version": "0.1.11",
+  "bspVersion": "2.0.0",
+  "languages": [
+    "scala",
+    "java"
+  ]
+}

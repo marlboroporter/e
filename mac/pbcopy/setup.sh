@@ -1,0 +1,4 @@
+
+cheatsheet="
+pbcopy < file.txt
+"

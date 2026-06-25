@@ -1,0 +1,235 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: database
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: docsign
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  namespace: database
+  labels:
+    app: mongo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:latest
+          ports:
+            - containerPort: 27017
+          volumeMounts:
+            - name: mongo-data
+              mountPath: /data/db
+      volumes:
+        - name: mongo-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+  namespace: database
+spec:
+  selector:
+    app: mongo
+  ports:
+    - port: 27017
+      targetPort: 27017
+      protocol: TCP
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opensign-env
+  namespace: docsign
+data:
+  HOST_URL: "http://localhost:30001"
+  PUBLIC_URL: "http://localhost:30001"
+  SERVER_URL: "http://localhost:30001/api/app"
+  APP_ID: "opensign"
+  MASTER_KEY: "opensignmasterkey"
+  PARSE_MOUNT: "/app"
+  MONGODB_URI: "mongodb://mongo.database.svc.cluster.local:27017/OpenSignDB"
+  USE_LOCAL: "true"
+  # Email Configuration - SMTP
+  SMTP_ENABLE: "true"
+  SMTP_HOST: "smtp.gmail.com"
+  SMTP_PORT: "587"
+  SMTP_USER_EMAIL: "jli8000@gmail.com"
+  SMTP_PASS: "jxhk wnfc tgmz uunt"
+  # Email Configuration - Mailgun (optional, disable if using SMTP)
+  MAILGUN_API_KEY: ""
+  MAILGUN_DOMAIN: ""
+  MAILGUN_SENDER: ""
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: caddyfile
+  namespace: docsign
+data:
+  Caddyfile: |
+    {$HOST_URL} {
+      reverse_proxy opensign-client:3000
+
+      handle_path /api/* {
+        reverse_proxy opensign-server:8080
+        rewrite * {uri}
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opensign-server
+  namespace: docsign
+  labels:
+    app: opensign-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opensign-server
+  template:
+    metadata:
+      labels:
+        app: opensign-server
+    spec:
+      containers:
+        - name: opensign-server
+          image: opensign/opensignserver:main
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: opensign-env
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensign-server
+  namespace: docsign
+spec:
+  selector:
+    app: opensign-server
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opensign-client
+  namespace: docsign
+  labels:
+    app: opensign-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opensign-client
+  template:
+    metadata:
+      labels:
+        app: opensign-client
+    spec:
+      containers:
+        - name: opensign-client
+          image: opensign/opensign:main
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: opensign-env
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensign-client
+  namespace: docsign
+spec:
+  selector:
+    app: opensign-client
+  ports:
+    - port: 3000
+      targetPort: 3000
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: caddy
+  namespace: docsign
+  labels:
+    app: caddy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: caddy
+  template:
+    metadata:
+      labels:
+        app: caddy
+    spec:
+      containers:
+        - name: caddy
+          image: caddy:latest
+          ports:
+            - containerPort: 3001
+            - containerPort: 80
+            - containerPort: 443
+          envFrom:
+            - configMapRef:
+                name: opensign-env
+          volumeMounts:
+            - name: caddyfile
+              mountPath: /etc/caddy/Caddyfile
+              subPath: Caddyfile
+      volumes:
+        - name: caddyfile
+          configMap:
+            name: caddyfile
+            items:
+              - key: Caddyfile
+                path: Caddyfile
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: caddy
+  namespace: docsign
+spec:
+  type: NodePort
+  selector:
+    app: caddy
+  ports:
+    - name: http-3001
+      port: 3001
+      targetPort: 3001
+      nodePort: 30001
+      protocol: TCP
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30080
+      protocol: TCP
+    - name: https
+      port: 443
+      targetPort: 443
+      nodePort: 30443
+      protocol: TCP
