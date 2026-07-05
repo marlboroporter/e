@@ -4,7 +4,6 @@ install(){
 }
 
 kubernetes(){
-    kubectl create deployment opensign --image=opensign/opensign
-    kubectl expose deployment opensign --type=NodePort --port=80 --target-port=80 --name=opensign-service
-
+    kubectl create namespace docsign
+    kubectl apply -f opensign-k8s.yaml
 }

@@ -1,3 +1,11 @@
+# vscode
+
+## --------------------  mv to other app -------------- 
+
+##
+
+
+
 ## References
 ## Setting
 * theme: preferences -> workbench color theme -> select xxx_light_xxx or xxx_dark_xxx   
@@ -96,4 +104,8 @@
 
 ## [Profiles](https://code.visualstudio.com/docs/editor/profiles)
 * my change of settings only change the default profile
+
+
+##  
+
 

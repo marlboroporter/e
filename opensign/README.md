@@ -56,3 +56,39 @@ kubectl apply -f opensign-k8s.yaml
 kubectl rollout restart deployment/opensign-server -n docsign
 kubectl logs -f deployment/opensign-server -n docsign | head -50
 ```
+
+### query mongodb
+
+```bash
+kubectl exec -n database pod/mongo-6f655ffd7d-bn6sz -- mongosh --quiet --eval 'db.getMongo().getDBNames()'
+```
+
+### get mongodb collection names
+```
+kubectl exec -n database pod/mongo-6f655ffd7d-bn6sz -- mongosh --quiet --eval 'db = db.getSiblingDB("OpenSignDB"); printjson(db.getCollectionNames());'
+```
+```json
+[
+  'contracts_Document',
+  'partners_Tenant',
+  'partners_DataFiles',
+  '_Session',
+  '_Role',
+  'contracts_Contactbook',
+  'partners_TenantCredits',
+  '_Idempotency',
+  'contracts_Organizations',
+  'contracts_Teams',
+  'Migrationdb',
+  '_User',
+  'contracts_Template',
+  '_SCHEMA',
+  'Migration',
+  'contracts_Users'
+]
+```
+
+```bash 
+# param: collection_name
+kubectl exec -n database pod/mongo-6f655ffd7d-bn6sz -- mongosh --quiet --eval 'db = db.getSiblingDB("OpenSignDB"); function show(col){ try{ print("--- COLLECTION: "+col); db.getCollection(col).find().limit(5).forEach(doc=>{ if(doc.password) doc.password="***REDACTED***"; if(doc.authData) doc.authData="***REDACTED***"; printjson(doc) }) } catch(e){ print("ERROR: "+e) } } show("_User"); show("contracts_Template");'
+```
