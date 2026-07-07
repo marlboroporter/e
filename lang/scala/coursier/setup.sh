@@ -18,3 +18,7 @@ install_mac_native_prebuild(){
 }
 setenv="export PATH=\$HOME/Library/Application\ Support/Coursier/bin:\$PATH"
 
+trust() {
+    brew trust --formula coursier/formulas/coursier
+    brew trust --formula virtuslab/scala-cli/scala-cli
+}
